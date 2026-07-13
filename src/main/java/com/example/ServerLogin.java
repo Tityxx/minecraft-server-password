@@ -1,10 +1,9 @@
 package com.example;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.event.lifecycle.v1.*;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 
-public class ExampleMod implements ModInitializer {
+public class ServerLogin implements ModInitializer {
 
 	@Override
 	public void onInitialize() {

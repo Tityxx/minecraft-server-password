@@ -1,9 +1,6 @@
 package com.example;
 
-import net.fabricmc.fabric.api.biome.v1.BiomeModificationContext;
-import net.minecraft.server.commands.EffectCommands;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 
@@ -30,8 +27,8 @@ public class AuthManager {
         ));
 
         var players = player.level().getServer().getPlayerList();
-        if (players.isOp(player.nameAndId())) {
-            players.deop(player.nameAndId());
+        if (players.isOp(player.getGameProfile())) {
+            players.deop(player.getGameProfile());
             System.out.println("[serverpassword]: Player " + player.getName().getString() + " is op. Deoping him");
         }
 
@@ -56,7 +53,7 @@ public class AuthManager {
         player.removeEffect(MobEffects.BLINDNESS);
 
         if (AuthConfig.ADMINS.contains(player.getName().getString())) {
-            player.level().getServer().getPlayerList().op(player.nameAndId());
+            player.level().getServer().getPlayerList().op(player.getGameProfile());
             System.out.println("[serverpassword]: Player " + player.getName().getString() + " was op. Oping him");
         }
 
